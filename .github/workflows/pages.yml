@@ -1,0 +1,41 @@
+name: Publish admin prototype
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'prototype/**'
+      - 'scripts/build-pages.py'
+      - '.github/workflows/pages.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: admin-pages
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Build static UI only
+        run: python3 scripts/build-pages.py
+      - name: Verify JavaScript syntax
+        run: |
+          node --check _site/app.js
+          node --check _site/mock-api.js
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
