@@ -1,0 +1,102 @@
+/* «Воронка» — где и сколько клиентов теряем (ALT UIX · админка, 07.12.2026). Новые классы — с приставкой vf-. */
+:root{--vf-fill:#bfe3c8;--vf-stuck:#f1c2b3;--vf-gone:#d5d8dd;--vf-wait:#e6e8eb;--vf-bad:#b4381f;--vf-good:#1f8a3b}
+.dark{--vf-fill:#2f5b3b;--vf-stuck:#6d3a2d;--vf-gone:#3a3d43;--vf-wait:#2c2e33;--vf-bad:#ff8a70;--vf-good:#5cc777}
+.vf-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.vf-top .sp{flex:1}
+.vf-sel{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-radius:999px;background:var(--n0);border:1px solid var(--n150);font-size:14px;color:var(--n700)}
+.vf-sel b{font-weight:500;color:var(--n900)}
+.vf-meta{margin:8px 0 14px;font-size:13px;color:var(--n500)}
+.vf-meta b{color:var(--n850);font-weight:600}
+.vf-tabs{display:flex;gap:24px;border-bottom:1px solid var(--n150);margin-bottom:16px}
+.vf-tabs span{padding:0 0 10px;font-size:14px;font-weight:500;color:var(--n500)}
+.vf-tabs span.on{color:var(--n900);box-shadow:inset 0 -2px 0 var(--n900)}
+.vf-lead{padding:0 20px 16px;font-size:15px;line-height:22px;color:var(--n700);max-width:900px}
+.vf-lead b{font-weight:600;color:var(--n900)}
+
+/* А — лестница с потерями между шагами */
+.vf-st{display:grid;grid-template-columns:210px 1fr 72px 64px;align-items:center;column-gap:16px;min-height:56px;padding:8px 20px;border-top:1px solid var(--n150)}
+.vf-st .nm b{display:block;font-weight:600;font-size:14px;line-height:19px;color:var(--n900)}
+.vf-st .nm small{display:block;font-size:12px;line-height:16px;color:var(--n500)}
+.vf-bar{height:26px;border-radius:7px;background:var(--n50);position:relative;overflow:hidden}
+.vf-bar i{position:absolute;inset:0 auto 0 0;background:var(--vf-fill);border-radius:7px}
+.vf-st .vf-n{text-align:right;font-size:17px;font-weight:600;color:var(--n900);font-variant-numeric:tabular-nums}
+.vf-st .pc{text-align:right;font-size:13px;color:var(--n500);font-variant-numeric:tabular-nums}
+.vf-loss{display:grid;grid-template-columns:210px 1fr auto;align-items:center;column-gap:16px;padding:6px 20px 8px;background:var(--n50);border-top:1px solid var(--n150)}
+.vf-loss.hot{background:color-mix(in srgb,var(--vf-stuck) 22%,var(--n0))}
+.vf-loss .arw{font-size:12px;color:var(--n500);padding-left:2px}
+.vf-loss .tx{display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--n700)}
+.vf-loss .tx .big{font-size:14px;font-weight:600;color:var(--n900)}
+.vf-mix{display:inline-flex;width:120px;height:8px;border-radius:4px;overflow:hidden;background:var(--n100)}
+.vf-mix i{display:block;height:100%}
+.vf-mix .s{background:var(--vf-stuck)}.vf-mix .g{background:var(--vf-gone)}
+.vf-mix .w{background:repeating-linear-gradient(135deg,var(--n150) 0 3px,transparent 3px 6px)}
+.vf-trend{font-size:12px;font-weight:600;font-variant-numeric:tabular-nums}
+.vf-trend.bad{color:var(--vf-bad)}.vf-trend.good{color:var(--vf-good)}.vf-trend.eq{color:var(--n500);font-weight:500}
+.vf-loss .go{font-size:13px;font-weight:500;color:var(--n850);white-space:nowrap}
+.vf-tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:999px;background:var(--n900);color:var(--n0);font-size:11px;font-weight:600;letter-spacing:.01em}
+.vf-legend{display:flex;gap:18px;flex-wrap:wrap;padding:12px 20px 16px;border-top:1px solid var(--n150);font-size:12px;color:var(--n500)}
+.vf-legend span{display:inline-flex;align-items:center;gap:6px}
+.vf-legend i{width:12px;height:8px;border-radius:2px;display:inline-block}
+
+/* раскрытая потеря */
+.vf-open{padding:14px 20px 16px 246px;background:color-mix(in srgb,var(--vf-stuck) 14%,var(--n0));border-top:1px solid var(--n150)}
+.vf-open .cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.vf-open .c{background:var(--n0);border:1px solid var(--n150);border-radius:12px;padding:12px 14px}
+.vf-open .c h4{font-size:13px;font-weight:600;color:var(--n900);display:flex;align-items:center;gap:8px}
+.vf-open .c h4 .n{margin-left:auto;font-size:17px;font-variant-numeric:tabular-nums}
+.vf-open .c p{margin-top:6px;font-size:12px;line-height:17px;color:var(--n500)}
+.vf-open .c p b{color:var(--n850);font-weight:600}
+.vf-open .acts{display:flex;gap:12px;margin-top:12px;align-items:center}
+.vf-open .acts .note{font-size:12px;color:var(--n500)}
+
+/* Б — столбцы */
+.vf-cols{display:flex;align-items:flex-end;gap:0;padding:8px 20px 0;height:340px}
+.vf-col{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;position:relative}
+.vf-col .gh{width:64%;border:1.5px dashed var(--n300);border-bottom:0;border-radius:8px 8px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:4px;font-size:12px;font-weight:600;color:var(--vf-bad)}
+.vf-col .bx{width:64%;background:var(--vf-fill);border-radius:8px 8px 0 0;display:flex;align-items:flex-start;justify-content:center;padding-top:8px;font-size:15px;font-weight:700;color:var(--n900);font-variant-numeric:tabular-nums}
+.vf-col .cv{position:absolute;right:-22px;bottom:40%;z-index:2;height:24px;padding:0 8px;border-radius:999px;background:var(--n0);border:1px solid var(--n150);font-size:12px;font-weight:600;color:var(--n850);display:flex;align-items:center;font-variant-numeric:tabular-nums}
+.vf-col .cv.bad{border-color:var(--vf-bad);color:var(--vf-bad)}
+.vf-names{display:flex;padding:10px 20px 16px;border-top:1px solid var(--n150)}
+.vf-names span{flex:1;text-align:center;font-size:12px;line-height:16px;color:var(--n700);padding:0 4px}
+.vf-names span b{display:block;font-size:13px;color:var(--n900);font-weight:600}
+
+/* В — рейтинг потерь */
+.vf-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:12px}
+.vf-kpi{background:var(--n0);border-radius:16px;padding:16px 18px}
+.vf-kpi small{display:block;font-size:13px;color:var(--n500)}
+.vf-kpi b{display:block;margin-top:6px;font-size:26px;line-height:30px;font-weight:700;color:var(--n900);font-variant-numeric:tabular-nums}
+.vf-kpi b span{font-size:14px;font-weight:500;color:var(--n500);margin-left:6px}
+.vf-kpi p{margin-top:4px;font-size:12px;color:var(--n500)}
+.vf-rk{display:grid;grid-template-columns:28px minmax(0,1.3fr) 120px minmax(0,1.4fr) 110px auto;align-items:center;column-gap:16px;padding:12px 20px;border-top:1px solid var(--n150)}
+.vf-rk .no{font-size:13px;font-weight:600;color:var(--n500)}
+.vf-rk .tr b{display:block;font-size:14px;font-weight:600;color:var(--n900)}
+.vf-rk .tr small{display:block;font-size:12px;color:var(--n500)}
+.vf-rk .lost b{font-size:20px;font-weight:700;color:var(--n900);font-variant-numeric:tabular-nums}
+.vf-rk .lost small{display:block;font-size:12px;color:var(--n500)}
+.vf-rk .why{display:flex;gap:6px;flex-wrap:wrap}
+.vf-rk .why .chip{height:24px;font-size:12px}
+.vf-rk .acts{display:flex;gap:8px}
+
+/* Г — недели */
+.vf-hm{width:100%;border-collapse:separate;border-spacing:4px}
+.vf-hm th{font-size:12px;font-weight:500;color:var(--n500);text-align:center;padding:4px;white-space:nowrap}
+.vf-hm th:first-child{text-align:left}
+.vf-hm td{height:44px;border-radius:8px;text-align:center;font-size:14px;font-weight:600;color:var(--n900);font-variant-numeric:tabular-nums}
+.vf-hm td.wk{text-align:left;font-weight:500;font-size:13px;color:var(--n850);background:none;padding-left:4px}
+.vf-hm td.wk small{display:block;font-size:12px;font-weight:400;color:var(--n500)}
+.vf-hm td.part{background:repeating-linear-gradient(135deg,var(--n100) 0 4px,var(--n50) 4px 8px)!important;color:var(--n500);font-weight:500}
+.vf-hm td.ev{box-shadow:inset 0 0 0 2px var(--n900)}
+.vf-note{display:flex;gap:10px;align-items:center;margin:4px 20px 16px;padding:10px 14px;border-radius:12px;background:var(--info-bg);font-size:13px;color:var(--n700)}
+.vf-note b{color:var(--n900);font-weight:600}
+
+.w1024 .vf-st{grid-template-columns:160px 1fr 56px 52px;padding:8px 16px}
+.w1024 .vf-loss{grid-template-columns:160px 1fr auto;padding:6px 16px 8px}
+.w1024 .vf-mix{width:72px}
+.w1024 .vf-open{padding-left:16px}
+.w1024 .vf-rk{grid-template-columns:22px minmax(0,1.2fr) 90px minmax(0,1.2fr) auto;column-gap:12px}
+.w1024 .vf-rk .trd{display:none}
+.w1024 .vf-kpi b{font-size:22px}
+.w1024 .vf-col .cv{right:-18px;font-size:11px;padding:0 6px}
+.vf-trend{white-space:nowrap}
+.vf-hm{table-layout:fixed}
+.vf-hm th:first-child,.vf-hm td.wk{width:170px}

@@ -1,0 +1,64 @@
+/* «Покупки FX» — ставка бренда по номеру покупки (ALT UIX · админка, 02.12.2026). Новые классы — с приставкой fx-. */
+.in.sm{width:100px;justify-content:flex-end;font-variant-numeric:tabular-nums}
+.in.sm.bad{border-color:#c4321c;color:#c4321c;box-shadow:0 0 0 3px rgba(196,50,28,.12)}
+.dark .in.sm.bad{border-color:#ff7a63;color:#ff7a63}
+.unit{width:14px;color:var(--n500);flex:none}
+.row .v.ln{display:flex;align-items:center;gap:12px}
+.note{font-size:14px;line-height:19px;color:var(--n500)}
+.note b{font-weight:600;color:var(--n850)}
+.note.bad{color:#c4321c;font-weight:500}
+.dark .note.bad{color:#ff7a63}
+.k small{display:block;margin-top:2px;font-size:13px;line-height:18px;color:var(--n500)}
+.row.tall{align-items:flex-start}
+.row.tall>.k{padding-top:6px}
+.block-h .note{font-size:13px}
+
+/* выбор «одна ставка / по номеру покупки» */
+.fx{display:flex;flex-direction:column;gap:12px}
+.fx-grid{display:grid;grid-template-columns:150px auto;row-gap:12px;column-gap:16px;align-items:center}
+.fx-grid .l{font-size:14px;color:var(--n700)}
+.fx-grid .c{display:flex;align-items:center;gap:12px}
+/* счётчик «− 3 +» как у таймера поддержки */
+.fx-step{display:inline-flex;align-items:center;height:40px;border:1px solid var(--n200);border-radius:10px;background:var(--n0);overflow:hidden}
+.fx-step span{width:36px;height:100%;display:grid;place-items:center;color:var(--n700);font-size:18px}
+.fx-step b{min-width:44px;text-align:center;font-weight:600;font-variant-numeric:tabular-nums;color:var(--n900);border-left:1px solid var(--n150);border-right:1px solid var(--n150);height:100%;display:grid;place-items:center}
+.fx-step.bad{border-color:#c4321c}
+.fx-step.bad b{color:#c4321c}
+.fx-suf{font-size:14px;color:var(--n850);font-weight:500}
+
+/* лента покупок */
+.fx-lane{display:flex;align-items:flex-end;gap:6px;margin-top:4px}
+.fx-grp{display:flex;flex-direction:column;gap:6px}
+.fx-grp .cap{font-size:12px;line-height:16px;color:var(--n500);padding-left:2px}
+.fx-grp .cap b{color:var(--n850);font-weight:600}
+.fx-grp .ch{display:flex;gap:6px}
+.fx-p{width:68px;height:52px;border-radius:10px;display:flex;flex-direction:column;justify-content:center;padding:0 10px;background:var(--n50);border:1px solid var(--n150)}
+.fx-p small{font-size:11px;line-height:14px;color:var(--n500)}
+.fx-p b{font-size:15px;line-height:20px;font-weight:600;color:var(--n700);font-variant-numeric:tabular-nums}
+.fx-grp.then .fx-p{background:var(--n100);border-color:var(--n200)}
+.fx-grp.then .fx-p b{color:var(--n900)}
+.fx-p.more{width:auto;padding:0 12px;align-items:center;background:transparent;border-style:dashed}
+.fx-p.more b{font-size:13px;font-weight:500;color:var(--n500)}
+.fx-sep{width:1px;height:52px;background:var(--n300);margin:0 6px}
+.fx-sum{font-size:14px;line-height:20px;color:var(--n700)}
+.fx-sum b{font-weight:600;color:var(--n900)}
+
+/* низ блока: сохранить и что изменится */
+.fx-foot{display:flex;align-items:center;gap:12px;padding:16px 20px 12px;border-top:1px solid var(--n150)}
+.fx-foot .sp{width:172px;flex:none}
+.fx-foot .st{font-size:14px;line-height:19px;color:var(--n500)}
+.fx-foot .st b{font-weight:600;color:var(--n850)}
+.fx-impact{margin:0 20px 12px 208px}
+.fx-rules{margin:0 20px 0 208px;padding:0 0 16px;font-size:13px;line-height:18px;color:var(--n500);max-width:760px}
+.w1024 .fx-impact,.w1024 .fx-rules{margin-left:20px}
+.w1024 .fx-foot .sp{display:none}
+.w1024 .fx-p{width:56px;padding:0 8px}
+.w1024 .fx-grid{grid-template-columns:130px auto}
+
+/* Б — строка-предложение */
+.fx-sent{display:flex;align-items:center;flex-wrap:wrap;gap:8px 10px;font-size:14px;color:var(--n850)}
+.fx-sent .in.sm{width:72px}
+.fx>.seg{align-self:flex-start}
+.btn[disabled]{opacity:.5}
+.fx-p.more{white-space:nowrap}
+.fx-segl{display:flex;align-items:center;gap:12px;align-self:flex-start}
