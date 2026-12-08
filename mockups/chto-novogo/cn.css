@@ -1,0 +1,69 @@
+/* «Что нового»: поиск, новая идея, файлы — наложение макета ALT UIX 03.12.2026. Приставка cn-.
+   Только системные токены; общих селекторов нет — всё сужено до #v-chgfeed / #v-chg и своих классов. */
+
+/* А: строка поиска под шапкой — системная .qwrap .q, как в «Транзакциях»: шапка — 12 — поиск — 12 — плиты */
+:is(#v-chgfeed,#v-chg) > .cbar.cn-bar{margin-bottom:12px}
+:is(#v-chgfeed,#v-chg) > .cn-qw{margin-bottom:12px}
+/* идёт поиск — вместо раздела выдача; шапка и строка остаются */
+:is(#v-chgfeed,#v-chg).cn-on > :not(.cbar):not(.cn-qw):not(.cn-res){display:none}
+
+/* выдача */
+.cn-res .cn-chips{padding:12px 28px 20px}
+.cn-hit{display:grid;grid-template-columns:72px minmax(0,1fr) 16px;column-gap:16px;align-items:start;width:100%;padding:12px 28px 14px;text-align:left;
+  box-shadow:inset 0 1px 0 var(--line-soft)}
+.cn-res .cl-area + .cn-hit{box-shadow:none}
+.cn-hit:hover{background:var(--n50)}
+.cn-hit > svg{margin-top:3px;color:var(--n400)}
+.cn-d{font-size:14px;line-height:22px;color:var(--n500);font-variant-numeric:tabular-nums;white-space:nowrap}
+.cn-t{display:flex;flex-direction:column;min-width:0}
+.cn-t > b{font-size:16px;line-height:22px;font-weight:600;color:var(--n900)}
+.cn-t > p{margin:2px 0 0;font-size:15px;line-height:22px;color:var(--n850);max-width:62ch}
+.cn-mt{display:flex;flex-wrap:wrap;align-items:center;column-gap:6px;row-gap:2px;margin-top:4px;font-size:13px;line-height:22px;color:var(--n500)}
+.cn-mt svg{flex:none}
+.cn-mt .cl-k{line-height:22px}
+.cn-ar,.cn-br{display:inline-flex;align-items:center;gap:6px}
+.cn-sep{color:var(--n300)}
+/* совпадение — серой плашкой и жирнее: без цвета, без синего */
+mark.cn-m{background:var(--n100);color:var(--n900);font-weight:600;border-radius:4px;padding:0 2px;margin:0 -2px}
+
+/* Б: «Поиск» кнопкой в шапке; открыт — поле на её месте */
+#v-chgfeed .cbar .cn-qx{position:relative;flex:0 1 320px;min-width:200px}
+.cn-qx .q{height:40px;border-radius:999px;padding:0 16px 0 40px}
+.cn-qx .si{position:absolute;left:15px;top:12px;color:var(--n500);pointer-events:none}
+
+/* В: поле в рейке дней */
+.cn-rq{position:relative;padding:4px 12px 12px}
+.cn-rq .q{height:40px;border-radius:var(--r-s);padding:0 12px 0 36px;font-size:14px}
+.cn-rq .si{position:absolute;left:24px;top:16px;color:var(--n500);pointer-events:none}
+.cl-rail .cn-rq + .cl-days .cl-day:first-child{box-shadow:inset 0 1px 0 var(--line-soft)}
+
+/* новая идея: место для скриншота — две строки, вставка и перетаскивание */
+.ix-drop.cn-drop{height:auto;min-height:72px;padding:12px 14px;align-items:flex-start;justify-content:flex-start;gap:10px}
+.ix-drop.cn-drop > svg{flex:none;margin-top:2px}
+.ix-drop.cn-drop > span{display:flex;flex-direction:column;align-items:flex-start;text-align:left}
+.ix-drop.cn-drop b{font-weight:600}
+.ix-drop.cn-drop i{display:block;font-style:normal;font-size:13px;line-height:18px;font-weight:400;color:var(--n500)}
+
+/* «Похоже, это уже есть» — спокойная плита под полем, как .cl-sum */
+.cn-like{display:flex;flex-direction:column;padding:12px 14px;border-radius:var(--r-s);background:var(--n50)}
+.cn-lh{display:flex;align-items:center;gap:8px;font-size:14px;line-height:20px;color:var(--n850)}
+.cn-lh svg{color:var(--n500);flex:none}
+.cn-lh b{font-weight:600}
+.cn-li{display:flex;align-items:center;gap:10px;width:100%;margin-top:8px;padding:8px 10px;border-radius:var(--r-s);background:var(--n0);text-align:left;box-shadow:var(--plate)}
+.cn-li:hover{background:var(--n100)}
+.cn-li > svg{flex:none;color:var(--n500)}
+.cn-li > svg:last-child{color:var(--n400)}
+.cn-li span{flex:1;min-width:0;display:flex;flex-direction:column}
+.cn-li b{font-size:14px;line-height:20px;font-weight:600;color:var(--n900);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cn-li i{font-style:normal;font-size:13px;line-height:18px;color:var(--n500)}
+.cn-like small{margin-top:8px;font-size:13px;line-height:18px;color:var(--n500)}
+
+/* Б (толкование б): файл рядом со скриншотами — строка .ix-file в колонке 280 */
+.ix-att .ix-file.cn-files{margin-top:12px;max-width:none;padding:8px}
+.ix-att .ix-file.cn-files b{font-size:13px;line-height:18px}
+.cn-fx{flex:none;width:32px;height:32px;border-radius:999px;display:grid;place-items:center;color:var(--n500)}
+.cn-fx:hover{background:var(--n100);color:var(--n900)}
+
+/* у нас: «Файлы для установки» и «Идея со слов бренда» */
+.cn-inst .ix-body > p{font-size:15px;line-height:22px;color:var(--n850);max-width:62ch}
+.cn-onew .f select{font-size:15px;color:var(--n900)}
