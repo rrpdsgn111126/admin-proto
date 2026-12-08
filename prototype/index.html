@@ -1,0 +1,497 @@
+<!doctype html><html lang="ru"><head><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; object-src 'none'; form-action 'none'; base-uri 'none'"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><meta name="color-scheme" content="light dark"><title>Кабинет</title><link rel="preload" href="/assets/Inter-Medium.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="/app.css"></head><body>
+<!-- Общий экран телефона: знак, текст и две кнопки — «Завести клиента» и
+     «Сообщить об ошибке» (Ник 14.11.2026). Здесь — только запасной текст:
+     весь экран рисует uniPaint() (admin_bugs.py), ей нужны права и почта. -->
+<div class="narrow"><div>
+  <h1>Что можно с телефона</h1>
+  <p>Завести клиента, который пришёл в офис, и сообщить об ошибке.
+     Остальное — клиенты, транзакции, финансы — с компьютера.</p>
+</div></div>
+
+<!-- вход -->
+<div id="s-login" class="narrowhide">
+  <div class="home gate">
+    <div class="mark">
+      <i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="26" height="26" aria-hidden="true">
+  <circle cx="512" cy="512" r="512" fill="#cbf14a"/>
+  <path d="M 588.12,247.27 L 529.30,388.74 L 604.08,567.16 L 444.31,568.77 L 403.25,676.18 L 653.75,677.26 L 702.52,780.54 L 820.69,780.72 Z M 568.57,207.28 L 449.33,208.00 L 203.31,780.54 L 328.29,774.09 Z" fill="#161514" fill-rule="evenodd"/>
+</svg></i>alt.vu <s>админка</s>
+    </div>
+    <button class="lng lng-gate" type="button" translate="no" data-lng></button>
+    <h1>Вход</h1>
+    <!-- С 16.10.2026 вход только ключом устройства (решение Ника после угона
+         аккаунтов: скрипт входил в кабинеты брендов кодом из письма). Форму
+         «почта → код» показывает cabinetLook — только на адресе бренда с
+         включённым входом по почте (п. 280); сервер держит дверь сам. -->
+    <p class="sub" id="login-sub">Вход — только ключом устройства: ни пароля, ни кода из
+       письма. Ключ привязан к этому адресу и на поддельном сайте
+       не сработает.</p>
+    <div class="hidden" id="lg-box">
+      <div class="f lgf" id="lg-step-mail">
+        <label for="lg-mail">Рабочая почта</label>
+        <input id="lg-mail" type="email" inputmode="email" autocomplete="username">
+        <button class="btn go btn-big" type="button" id="b-lg-code">Прислать код</button>
+      </div>
+      <div class="f lgf hidden" id="lg-step-code">
+        <label for="lg-code" id="lg-code-l">Код из письма</label>
+        <input id="lg-code" type="text" inputmode="numeric" autocomplete="one-time-code"
+               maxlength="6" placeholder="6 цифр">
+        <button class="btn go btn-big" type="button" id="b-lg-in">Войти</button>
+        <div class="why"><span id="lg-why">Письмо идёт до минуты. Код живёт пять минут. Письма нет — спросите владельца
+          кабинета: вход может быть открыт только из сети компании.</span>
+          <button class="btn-link" type="button" id="b-lg-back">Прислать новый код</button></div>
+      </div>
+    </div>
+    <div class="lg-or hidden" id="lg-or">или</div>
+    <button class="btn go btn-big" type="button" id="b-login">
+      <span class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M17.5 12v3M20.5 12v2.5"/></svg></span><span class="t">Войти ключом устройства</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+    <div class="why why-gap" id="login-note">
+      Ключа ещё нет? Ссылку на привязку ключа выдаёт владелец alt.vu.
+    </div>
+  </div>
+</div>
+
+<!-- привязка ключа -->
+<div id="s-enroll" class="hidden">
+  <div class="home gate">
+    <div class="mark">
+      <i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="26" height="26" aria-hidden="true">
+  <circle cx="512" cy="512" r="512" fill="#cbf14a"/>
+  <path d="M 588.12,247.27 L 529.30,388.74 L 604.08,567.16 L 444.31,568.77 L 403.25,676.18 L 653.75,677.26 L 702.52,780.54 L 820.69,780.72 Z M 568.57,207.28 L 449.33,208.00 L 203.31,780.54 L 328.29,774.09 Z" fill="#161514" fill-rule="evenodd"/>
+</svg></i>alt.vu <s>админка</s>
+    </div>
+    <button class="lng lng-gate" type="button" translate="no" data-lng></button>
+    <h1>Привязка ключа</h1>
+    <p class="sub" id="enroll-who">Проверяем приглашение…</p>
+    <button class="btn go btn-big hidden" id="b-enroll">
+      <span class="pl"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M17.5 12v3M20.5 12v2.5"/></svg></span><span class="t">Привязать ключ</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+    <div class="why why-gap">
+      Привязывайте на том устройстве, которым будете входить.
+      По правилам ключей должно быть <b>два</b>: рабочий и запасной —
+      второй заведите сразу, пока помните.
+    </div>
+  </div>
+</div>
+
+<!-- рабочая область -->
+<div id="app" class="hidden">
+  <div class="tint" aria-hidden="true"></div>
+  <!-- Шапка во всю ширину, а её содержимое — по тем же границам, что и
+       колонка страницы: знак слева ровно над левым краем таблицы, выход
+       справа над правым. Без общей обёртки они жили своей жизнью. -->
+  <div class="top"><div class="top-in" id="top-in">
+    <!-- Имя и под ним «админка · роль» (вариант 1 ALT UIX, 14.10.2026):
+         роль пишет paintMe в #me-sub, имя и «кабинет» бренда — cabinetLook. -->
+    <div class="mark"><i><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="26" height="26" aria-hidden="true">
+  <circle cx="512" cy="512" r="512" fill="#cbf14a"/>
+  <path d="M 588.12,247.27 L 529.30,388.74 L 604.08,567.16 L 444.31,568.77 L 403.25,676.18 L 653.75,677.26 L 702.52,780.54 L 820.69,780.72 Z M 568.57,207.28 L 449.33,208.00 L 203.31,780.54 L 328.29,774.09 Z" fill="#161514" fill-rule="evenodd"/>
+</svg></i><span class="mk-id"><b>alt.vu</b><span class="mk-sub"><s>админка</s><em id="me-sub"></em></span></span></div>
+    <!-- Вкладки. Раньше на сводку вёл только логотип — то есть никак. -->
+    <div class="seg tabs hidden" id="tabs">
+      <!-- «Сводка» службы поддержки (0308): первая вкладка и дом сотрудника и руководителя поддержки. -->
+      <button type="button" data-tab="sv" id="t-sv" class="hidden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg> Сводка</button>
+      <button type="button" data-tab="dash" id="t-dash"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg> Сводка</button>
+      <!-- Дом наёмного админа (поиск) и аудитора (журнал): раньше шапки с
+           вкладками у них не было — один экран. С «Агентами» экранов два, и
+           эта вкладка возвращает на прежний. Подпись ставит paintMe. -->
+      <button type="button" data-tab="home" id="t-home" class="hidden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg> <span>Поиск</span></button>
+      <!-- Сводка бренда — первой: это главная страница владельца бренда,
+           и порядок кнопок обязан совпадать с тем, куда он попадает. -->
+      <button type="button" data-tab="wldash" id="t-wldash"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.6"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.6"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.6"/></svg> Сводка</button>
+      <button type="button" data-tab="clients" id="b-clients"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5c0-2.6 2.7-4.5 6-4.5s6 1.9 6 4.5"/><circle cx="8.5" cy="9" r="3.5"/><path d="M16.5 6.2a3.5 3.5 0 010 6.6"/><path d="M17.5 15.4c2.4.5 4 2.1 4 4.1"/></svg> Клиенты</button>
+      <!-- Все операции всех клиентов (ALT UIX и Ник, 29.10.2026): наш
+           владелец и владелец бренда — у него третьей вкладкой, на месте
+           «Баланса» (Ник 30.10.2026, вариант 3). Поддержке бренда — нет. -->
+      <button type="button" data-tab="atx" id="t-atx"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h13"/><path d="M13.5 4.5 17 8l-3.5 3.5"/><path d="M20 16H7"/><path d="M10.5 12.5 7 16l3.5 3.5"/></svg> Транзакции</button>
+      <!-- Воронка (0258, ALT UIX 07.11.2026): шаги клиентов, баннер и цепочка
+           сообщений бренда. С 08.11.2026 (Ник) — сразу после «Транзакций», у
+           всех один порядок: разметка общая с кабинетом бренда. Наш владелец —
+           выбранный бренд (alt.vu — тем же экраном); владелец бренда — свой и
+           только при собственной воронке (0260). -->
+      <button type="button" data-tab="fun" id="t-fun" class="hidden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6.2 7.4V18l-3.6 2v-7.6z"/></svg> Воронка</button>
+      <!-- «Маркетинг» бренда (Ник 17.11.2026, c-1117-wl-kanaly): одна вкладка
+           вместо «Воронки» и «Партнёрки» — со значком и ключом «Партнёрки»,
+           подразделы Воронка · Партнёрка · Каналы переключателем в шапке
+           (admin_kanaly.py). Только кабинет бренда; у нас — свои «Воронка»
+           и «Маркетинг». -->
+      <button type="button" data-tab="wlpart" id="t-wlpart"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2.5"/><circle cx="5.5" cy="18" r="2.5"/><circle cx="18.5" cy="18" r="2.5"/><path d="M10.6 7.7 6.9 15.8M13.4 7.7l3.7 8.1"/></svg> Маркетинг</button>
+      <!-- «Агенты» (ЗАДАЧА-08): подключения ИИ-клиентов к картам alt.vu/card
+           и стоп-кран выпуска через агентов. Нашим ролям с agents.read; в
+           кабинете бренда вкладки нет — подключения только у alt.vu.
+           С 03.11.2026 вкладка — только у наёмного админа и аудитора (у них
+           нет «Клиентов»); нашему владельцу — круг в «Клиентах» (#b-agents). -->
+      <button type="button" data-tab="agents" id="t-agents" class="hidden"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l1.9 4.9 4.9 1.9-4.9 1.9L12 17.2l-1.9-4.9-4.9-1.9 4.9-1.9z"/><path d="M18.6 15.4l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg> Агенты</button>
+      <button type="button" data-tab="mkt" id="t-mkt"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 19.5h15"/><rect x="6" y="11" width="3.4" height="6" rx="1"/><rect x="11.3" y="6.5" width="3.4" height="10.5" rx="1"/><rect x="16.6" y="13.5" width="3.4" height="3.5" rx="1"/></svg> Маркетинг</button>
+      <!-- «WL» (все бренды сразу) вкладкой больше не стоит (Ник 26.11.2026):
+           основное меню — только про наш проект, бренды — круглой кнопкой
+           #b-wl в ряду справа, первой, перед гарнитурой «Поддержки». -->
+      <!-- «Пластик» вкладкой больше не стоит (решение Ника 22.10.2026): в
+           кабинете бренда семь вкладок не помещались в строку — «Поддержка»
+           обрезалась, вкладки листались вбок. Вход — кругом с грузовиком в
+           «Клиентах» (#b-plastic). -->
+      <!-- Вкладки «Баланс» нет с 30.10.2026 (Ник, вариант 3 ALT UIX): доход
+           бренда и перевод на свой счёт — последним блоком «Финансов». -->
+      <!-- Настройки бренда: ставки по умолчанию и выпуск карты. -->
+      <button type="button" data-tab="wlset" id="t-wlset"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 18L18 6"/><circle cx="7.5" cy="7.5" r="2.2"/><circle cx="16.5" cy="16.5" r="2.2"/></svg> Финансы</button>
+      <!-- «Команда» — конструктор ролей (0293, Ник 13.11.2026): свои роли и
+           сотрудники. У бренда — между «Партнёркой» и «Поддержкой» (так
+           просил Ник), у нас — последней (с 26.11.2026 «WL» — круг справа, #b-wl). По праву team, то есть только суперадмину
+           бренда и нашему владельцу. -->
+      <button type="button" data-tab="team" id="t-team"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="4"/><path d="M12 12h9M17.5 12v3M20.5 12v2.5"/></svg> Команда</button>
+      <!-- Консоль поддержки бренда (0119): обращения своих клиентов, агент,
+           обучение — тем же кабинетом, что у нас. Отдельная страница. -->
+      <button type="button" data-tab="sup" id="t-sup"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5c0-2.6 2.7-4.5 6-4.5s6 1.9 6 4.5"/><circle cx="8.5" cy="9" r="3.5"/><path d="M16.5 6.2a3.5 3.5 0 010 6.6"/><path d="M17.5 15.4c2.4.5 4 2.1 4 4.1"/></svg> Поддержка</button>
+    </div>
+    <div class="who">
+      <!-- Порядок кругов (Ник 03.11.2026): щит · $ · Что нового · Откат · Язык ·
+           Выход; у нашего владельца перед ними — «WL» (бирка, Ник 26.11.2026)
+           и гарнитура «Поддержки» (Ник 18.11.2026). «Выход» всегда последним, у всех ролей и в кабинете
+           бренда; шаг 12 между соседями. Часов сессии нет (Ник 03.11.2026).
+           Плашка роли — только у аварийной учётки, первой в ряду. -->
+      <!-- «Проверка пополнений» (п. 137, ALT UIX 01.11.2026): щит, число —
+           сколько ждут решения; ждут дольше 24 ч — красное; некому ждать или
+           наблюдение — без числа. Наш владелец, admin и поддержка (aml.read);
+           в кабинете бренда кнопки нет. -->
+      <!-- «Кошельки» — только нашему владельцу (dashboard.owner). Точка —
+           пора пополнить: мастер-счёт ниже порога или горячему не хватает
+           на очередь выводов. -->
+      <!-- «Что нового» — журнал изменений (0245, Ник 03.11.2026, макет ALT
+           UIX): наш владелец и admin — календарь, отчёты, «WL»; в
+           кабинете бренда — лента опубликованного бренду, точка — есть
+           непрочитанный выпуск. -->
+      <!-- «Откат выкатки» — только нашему владельцу (deploy.rollback, п. 195):
+           что лежит на alt-api и кнопка «Откатить». -->
+      <span class="chipr" id="me-role">—</span>
+      <!-- «WL» — все бренды сразу, круглой кнопкой (Ник 26.11.2026): первым в ряду, слева от
+           гарнитуры, шаг 12, как у соседей. Только тому, у кого право wl.admin и нет бренда в
+           сеансе (наш владелец); в кабинете бренда кнопки нет. Значок — бирка-ценник (знак WL). -->
+      <button class="b-out mw-btn hidden" id="b-wl" type="button" title="Бренды (WL)"
+              aria-label="Бренды (WL): все бренды и заведение нового"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4A1.7 1.7 0 0 0 11.3 3.5H5.2A1.7 1.7 0 0 0 3.5 5.2V11.3A1.7 1.7 0 0 0 4 12.5L11.4 19.9A2.06 2.06 0 0 0 14.3 19.9L19.9 14.3A2.06 2.06 0 0 0 19.9 11.4Z"/><circle cx="8.2" cy="8.2" r="1.4"/></svg></button>
+      <!-- «Поддержка» кругом — только наш владелец (Ник 18.11.2026, ALT UIX): сразу после «WL», перед щитом;
+           вкладки #t-sup у него нет. Остальным ролям «Поддержка» — вкладкой, как была. -->
+      <button class="b-out mw-btn hidden" id="b-sup" type="button" title="Поддержка"
+              aria-label="Поддержка"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 14.5V12a7.5 7.5 0 0 1 15 0v2.5"/><rect x="3.5" y="13.5" width="4" height="6" rx="1.8"/><rect x="16.5" y="13.5" width="4" height="6" rx="1.8"/><path d="M18.5 19.5c0 1.4-1.5 2-3.5 2h-2"/></svg></button>
+      <button class="b-out mw-btn hidden" id="b-aml" type="button" title="Проверка пополнений"
+              aria-label="Проверка пополнений"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5l7 3v5.2c0 4.3-3 7.6-7 8.8-4-1.2-7-4.5-7-8.8V6.5l7-3z"/><path d="M9 12.2l2.1 2.1L15.2 10"/></svg><span class="ct hidden" id="b-aml-n"></span></button>
+      <button class="b-out mw-btn hidden" id="b-wal" type="button" title="Кошельки"
+              aria-label="Кошельки: мастер-счёт и горячие"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18"/><path d="M16.8 6.2H9.6a3.4 3.4 0 0 0 0 6.8h4.8a3.4 3.4 0 0 1 0 6.8H6.6"/></svg><span class="mw-dot hidden" id="b-wal-dot"></span></button>
+      <button class="b-out mw-btn hidden" id="b-chg" type="button" title="Что нового"
+              aria-label="Что нового: журнал изменений"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.5 3.5h7.8l4.2 4.2v11.8a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-15a1 1 0 0 1 1-1z"/><path d="M14 3.5v4.5h4.5"/><path d="M8.8 12.2h6.4"/><path d="M8.8 15.8h4.2"/></svg><span class="mw-dot hidden" id="b-chg-dot"></span></button>
+      <button class="b-out mw-btn hidden" id="b-rb" type="button" title="Откат выкатки"
+              aria-label="Откат последней выкатки"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4.5h4.5"/></svg></button>
+      <button class="b-out lng" id="b-lang" type="button" translate="no" data-lng></button>
+      <button class="b-out" id="b-out" type="button"
+              title="Выйти" aria-label="Выйти"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 4.5h3.5a2 2 0 012 2v11a2 2 0 01-2 2H15"/><path d="M10 8l-4 4 4 4M6 12h9"/></svg></button>
+    </div>
+  </div></div>
+
+  <div class="wrap">
+    <!-- домашний экран -->
+    <!-- Маркетинг: откуда приходят люди и во что обходится клиент.
+         Цифры берутся из склада статистики, а не из базы кошелька:
+         воронку по дням и кампаниям на боевой базе считать нельзя. -->
+    <section id="v-mkt" class="mkt hidden"></section>
+
+    <!-- Раздел «WL»: список брендов и заведение нового. -->
+    <section id="v-wlad" class="dash hidden"></section>
+
+    <!-- Терминалы СБП Алтына и маршруты брендов (п. 243): под «WL». -->
+    <section id="v-sbpt" class="dash hidden"></section>
+
+    <!-- Выводы брендов в фиате (0274): список заявок и карточка, под «WL». -->
+    <section id="v-po" class="dash hidden"></section>
+
+
+    <!-- Сводка бренда. -->
+    <section id="v-wldash" class="dash hidden"></section>
+    <!-- «Отчёт по дням» (c-1119-wl-otchet-po-dnyam): из «Сводки» бренда и из нашей. -->
+    <section id="v-wlrep" class="dash hidden"></section>
+    <section id="v-wlfin" class="dash hidden"></section>
+    <section id="v-sv" class="dash sv-b hidden"></section>
+
+    <!-- Выводы выше порога автоотправки: экран по тревоге сводки. -->
+    <section id="v-wdq" class="dash hidden"></section>
+
+    <!-- Кошельки владельца: кнопка «$» в шапке (ALT UIX, 21.10.2026). -->
+    <section id="v-wallets" class="dash hidden"></section>
+    <!-- «Поставщик оплаты по QR» → «Настройки» (0343): журнал переводов кошелька сотрудника и курс к списанию. -->
+    <section id="v-qrs" class="dash hidden"></section>
+
+    <!-- Откат последней выкатки: кнопка «↺» в шапке (п. 195, 0210). -->
+    <section id="v-rollback" class="dash hidden"></section>
+
+    <!-- «Что нового» (0245): чендж-лог целиком (наши) и лента бренда. -->
+    <section id="v-chg" class="dash hidden"></section>
+    <section id="v-chgfeed" class="dash hidden"></section>
+
+    <!-- «Агенты»: список подключений со стоп-краном или карточка
+         подключения — рисуется целиком из ответа сервера (ЗАДАЧА-08). -->
+    <section id="v-agents" class="dash hidden"></section>
+
+    <!-- Пластик: очередь отправки и заказ шагами (0184). Вход — из
+         «Клиентов», поэтому сверху «‹ Клиенты» (тем, у кого они есть). -->
+    <section id="v-plastic" class="dash hidden">
+      <button class="backbtn hidden" id="b-pl-back" type="button"><span class="rb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></span>
+        <span>Клиенты</span></button>
+      <div id="pl-body"></div>
+    </section>
+
+    <!-- Настройки бренда. Рисуется целиком из ответа сервера. -->
+    <section id="v-wlset" class="dash hidden"></section>
+    <!-- Группы клиентов (0256): страница групп и настройка группы. У бренда вход ещё и
+         блоком в «Финансах», у нашего владельца «Финансов» нет. -->
+    <section id="v-groups" class="dash hidden"></section>
+    <section id="v-wlpart" class="dash hidden"></section>
+    <!-- «Маркетинг» бренда → «Каналы» (admin_kanaly.py). -->
+    <section id="v-kan" class="dash hidden"></section>
+    <!-- «Команда» (0293): сотрудники и роли. Рисуется целиком из ответа
+         сервера (kmPaint), как «Финансы» и «Партнёрка». -->
+    <section id="v-team" class="dash hidden"></section>
+    <!-- Воронка: рисуется целиком из ответа сервера (admin_funnel.py). -->
+    <section id="v-fun" class="dash hidden"></section>
+
+    <!-- Экран оператора (CARDHOLDR №35): только «Завести клиента». Рисуется
+         целиком (operOpen). -->
+    <section id="v-oper" class="hidden"></section>
+
+    <section id="v-home">
+      <div id="dash" class="dash hidden"></div>
+      <div class="home" id="home-hero">
+        <h1>Кого ищем?</h1>
+        <p class="sub" id="home-sub">Найти можно одного человека — по тому, что он назвал.
+           Имя ищется по началу слова, остальное — точно.</p>
+        <div class="bigq">
+          <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+          <input id="bigq" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="Введите и нажмите Enter" aria-label="Поиск клиента">
+        </div>
+        <div class="takes">
+          <b>имя и фамилия</b><b>почта</b><b>телефон</b><b>4 цифры карты</b><b>номер документа</b>
+          <b>идентификатор операции</b><b>хэш транзакции</b>
+        </div>
+        <div class="why" id="home-why">
+          <b>Списка всех клиентов здесь нет.</b> Не спрятан за правами —
+          не существует. Готовый список с балансами это инструмент выбрать
+          того, кто побогаче; именно из такой панели утекли данные Coinbase.
+          Каждый поиск и каждый просмотр записываются в журнал.
+        </div>
+        <div class="recent hidden" id="recent">
+          <div class="h">Недавно смотрели</div>
+          <div id="recent-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Выдача поиска. Из «Клиентов» (строка над таблицей) — часть раздела
+         (Ник 05.11.2026, bot-6): та же ширина и вкладка, та же таблица, сверху
+         «‹ Клиенты», как у «Пластика» и карточки, и строка поиска с запросом.
+         С главной наёмного админа (#bigq) — прежний список находок. -->
+    <section id="v-results" class="hidden">
+      <button class="backbtn" id="b-back" type="button"><span class="rb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></span>
+        <span id="res-back-lbl">Поиск</span></button>
+      <div class="cbar"><h1 id="res-title">Найдено</h1></div>
+      <div class="qwrap">
+        <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+        <input class="q" id="rq" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Имя, почта, телефон, 4 цифры карты, документ или операция"
+               aria-label="Поиск клиента">
+        <span class="kbd"><b>/</b></span>
+      </div>
+      <div id="res-body"></div>
+    </section>
+
+    <!-- Транзакции: все операции всех клиентов, с фильтрами (allops.go). -->
+    <section id="v-atx" class="hidden at-docked">
+      <!-- Пришли строкой операции из карточки клиента — «‹ <имя>» обратно (25.11.2026). -->
+      <button class="backbtn hidden" id="b-atx-back" type="button"><span class="rb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></span>
+        <span id="atx-back-lbl" translate="no"></span></button>
+      <div class="cbar">
+        <h1>Транзакции</h1>
+        <div class="seg" id="a-kind">
+          <button type="button" data-ak="all" class="on">Все</button>
+          <button type="button" data-ak="card">Покупки</button>
+          <button type="button" data-ak="topup">Пополнения</button>
+          <button type="button" data-ak="withdrawal">Выводы</button>
+          <button type="button" data-ak="transfer">Переводы</button>
+          <button type="button" data-ak="fee">Комиссии</button>
+        </div>
+        <span class="sp"></span>
+        <div class="cend"><div class="cnt" id="a-cnt"></div></div>
+      </div>
+      <div class="qwrap">
+        <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+        <input class="q" id="a-q" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Имя, почта, телефон, 4 цифры карты, ID операции, хэш или адрес"
+               aria-label="Найти операцию">
+        <span class="kbd"><b>/</b></span>
+      </div>
+      <div class="at-fl" id="a-fl"></div>
+      <!-- Плита подробностей открыта всегда (Ник, 29.10.2026): вторая
+           колонка сетки, а не слой поверх. Сетка ставится один раз; выбор
+           операции меняет только плиту и подсветку строки. Уже 1100 —
+           плита поверх списка по нажатию. -->
+      <div class="at-dock">
+        <div class="block tblock">
+          <div class="at-sum" id="a-sum"></div>
+          <div class="tbl at-tbl" id="a-tbl"></div>
+          <div class="morebar hidden" id="a-morebar"><button class="more" type="button" id="a-more">Показать ещё 50</button></div>
+        </div>
+        <aside class="at-sheet" id="a-sheet" aria-label="Операция"></aside>
+      </div>
+    </section>
+
+    <!-- Проверка пополнений (п. 137, макеты ALT UIX 01.11.2026): на разметке
+         «Транзакций» — сегменты, поиск, отборы, список слева и плита
+         пополнения справа, открыта всегда; уже 1100 — поверх списка. -->
+    <section id="v-aml" class="hidden at-docked">
+      <div class="cbar">
+        <h1>Проверка пополнений</h1>
+        <div class="seg" id="am-tab"></div>
+        <span class="sp"></span>
+        <div class="cend" id="am-cend"></div>
+      </div>
+      <div id="am-obs"></div>
+      <div class="qwrap">
+        <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+        <input class="q" id="am-q" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Клиент, txid или адрес отправителя — точно"
+               aria-label="Найти пополнение">
+        <span class="kbd"><b>/</b></span>
+      </div>
+      <div class="at-fl" id="am-fl"></div>
+      <div class="at-dock" id="am-dock">
+        <div class="block tblock">
+          <div id="am-sumbar"></div>
+          <div class="tbl at-tbl am-tbl" id="am-tbl"></div>
+        </div>
+        <aside class="at-sheet am-sheet" id="am-sheet" aria-label="Пополнение"></aside>
+      </div>
+    </section>
+
+    <!-- Настройки проверки: шестерёнка в заголовке «Проверки пополнений»;
+         читать — admin и владелец, править — владелец (aml.settings). -->
+    <section id="v-amlset" class="dash hidden"></section>
+
+    <!-- карточка клиента. Сверху — та же строка поиска, что над списком
+         «Клиентов» (поддержка 23.11.2026: «лучше вместо неё»): следующего
+         клиента ищут, не уходя в список. «‹ Клиенты» — в той же строке, слева:
+         подпись говорит, куда вернёт (Клиенты, Транзакции, Рефералы, имя). -->
+    <section id="v-user" class="hidden">
+      <div class="ubar">
+        <button class="backbtn" id="b-back2" type="button"><span class="rb"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 6l-6 6 6 6"/></svg></span>
+          <span id="back-lbl">Назад</span></button>
+        <div class="qwrap">
+          <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+          <input class="q" id="uq" type="search" autocomplete="off" spellcheck="false"
+                 placeholder="Имя, почта, телефон, 4 цифры карты, документ или операция"
+                 aria-label="Поиск клиента">
+          <span class="kbd"><b>/</b></span>
+        </div>
+      </div>
+      <div id="user-body"></div>
+    </section>
+
+    <!-- Рефералы клиента: весь список (Ник 07.11.2026). Рисует rfShow. -->
+    <section id="v-refs" class="hidden"></section>
+
+    <!-- список клиентов: только у владельца -->
+    <section id="v-clients" class="hidden">
+      <div class="cbar">
+        <h1>Клиенты</h1>
+        <div class="seg" id="c-seg">
+          <button type="button" data-cf="all" class="on">Все</button>
+          <button type="button" data-cf="attention">Требуют внимания
+            <span class="ct hidden" id="c-att"></span></button>
+          <!-- «Не входили» (31.10.2026): запросили код и не ввели — до 0219
+               такие записи заводились кошельком; не удаляем, держим здесь -->
+          <button type="button" data-cf="ghost">Не входили
+            <span class="ct hidden" id="c-ghost"></span></button>
+        </div>
+        <div class="brsel hidden" id="c-brand-box">
+          <span>Бренд</span>
+          <button type="button" class="brbtn" id="c-brand-btn"
+                  aria-haspopup="listbox" aria-expanded="false">
+            <span id="c-brand-now">Все</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.2"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="brmenu" id="c-brand-menu" role="listbox"></div>
+        </div>
+        <!-- Группы клиентов (0256): фильтр — когда у бренда есть группы, круг — вход на
+             страницу групп; у нашего владельца он открывает группы alt.vu. -->
+        <div class="brsel hidden" id="gr-box">
+          <span>Группа</span>
+          <button type="button" class="brbtn" id="gr-btn"
+                  aria-haspopup="listbox" aria-expanded="false">
+            <span id="gr-now">Все</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2.2"
+                 stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 9l6 6 6-6"/></svg>
+          </button>
+          <div class="brmenu gr-menu" id="gr-menu" role="listbox"></div>
+        </div>
+        <button class="b-out hidden" id="gr-go" type="button"
+                title="Группы клиентов" aria-label="Группы клиентов"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 19.5c0-2.6 2.7-4.5 6-4.5s6 1.9 6 4.5"/><circle cx="8.5" cy="9" r="3.5"/><path d="M16.5 6.2a3.5 3.5 0 010 6.6"/><path d="M17.5 15.4c2.4.5 4 2.1 4 4.1"/></svg></button>
+        <!-- «Агенты» (Ник 03.11.2026): из шапки нашего владельца — сюда, кругом
+             справа от бренда. Видит тот, кто видел вкладку: agents.read и не
+             кабинет бренда — у кого есть «Клиенты», это наш владелец. -->
+        <button class="b-out hidden" id="b-agents" type="button"
+                title="Агенты — подключения ИИ-клиентов" aria-label="Агенты — подключения ИИ-клиентов"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l1.9 4.9 4.9 1.9-4.9 1.9L12 17.2l-1.9-4.9-4.9-1.9 4.9-1.9z"/><path d="M18.6 15.4l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg></button>
+        <span class="sp"></span>
+        <!-- Архив стоит здесь, а не в верхнем меню: он показывает клиентов,
+             то есть принадлежит этому разделу, а не всей админке. В шапке
+             он висел и на сводке, и в маркетинге, где нажимать его незачем. -->
+        <div class="cend">
+          <!-- Пластик (0184): очередь отправки офиса в Дубае — отсюда, а не
+               вкладкой (решение Ника 22.10.2026, ALT UIX). Наш владелец и
+               офис — все бренды, отмечают шаги; сотрудник бренда — свой,
+               чтением. Число — сколько ждут упаковки, только у тех, кто
+               упаковывает. -->
+          <button class="b-out b-pl hidden" id="b-plastic" type="button"
+                  title="Пластик — доставка карт" aria-label="Пластик — доставка карт"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5h11v9H3z"/><path d="M14 9.5h3.6l3 3.2v2.8H14"/><circle cx="7" cy="17.3" r="1.7"/><circle cx="17.3" cy="17.3" r="1.7"/></svg><span class="ct hidden" id="b-plastic-n"></span></button>
+          <!-- Завести клиента руками. Стоит рядом с архивом, в той же
+               линии: оба про состав списка, а не про отдельного клиента. -->
+          <!-- Ссылка для регистрации без проверки личности (0131): только
+               владельцу бренда и только в режиме «кроме приглашённых». -->
+          <button class="b-out hidden" id="b-klink" type="button"
+                  title="Ссылка без проверки личности" aria-label="Ссылка без проверки личности"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"/></svg></button>
+          <button class="b-out hidden" id="b-new" type="button"
+                  title="Завести клиента" aria-label="Завести клиента"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14"/><path d="M5 12h14"/></svg></button>
+          <button class="b-out hidden" id="b-arc" type="button"
+                  title="Архив клиентов" aria-label="Архив клиентов"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7h18v3H3z"/><path d="M5 10v9h14v-9"/><path d="M10 13h4"/></svg></button>
+          <div class="cnt" id="c-count"></div>
+        </div>
+      </div>
+      <!-- Поиск живёт здесь, а не в шапке: искать человека идут в раздел
+           клиентов, а на сводке и в маркетинге строка только занимала
+           место в верхней линии. -->
+      <div class="qwrap">
+        <span class="si"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></span>
+        <input class="q" id="q" type="search" autocomplete="off" spellcheck="false"
+               placeholder="Имя, почта, телефон, 4 цифры карты, документ или операция"
+               aria-label="Поиск клиента">
+        <span class="kbd"><b>/</b></span>
+      </div>
+      <!-- Список видит только владелец; почта и телефон в нём под маской и
+           открываются в карточке, каждая страница записывается в журнал. -->
+      <div class="block tblock">
+        <div class="tbl ctbl" id="c-tbl"></div>
+        <div class="morebar hidden" id="c-morebar">
+          <button class="more" id="c-more" type="button">Показать ещё</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- журнал -->
+    <section id="v-audit" class="hidden">
+      <h1 class="h-sub gap">Журнал</h1>
+      <div id="audit-body"></div>
+    </section>
+  </div>
+</div>
+
+<div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+<script src="/mock-api.js" defer></script><script src="/app.js" defer></script></body></html>
